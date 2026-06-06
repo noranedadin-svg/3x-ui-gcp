@@ -12,10 +12,13 @@ RUN apt-get update && apt-get install -y \
     sqlite3 \
     && rm -rf /var/lib/apt/lists/*
 
-# تثبيت لوحة 3x-ui الرسمية (إصدار mhsanaei)
-RUN bash <(curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh)
-
+# تعيين مجلد العمل قبل التثبيت
 WORKDIR /etc/x-ui
+
+# التعديل السحري: تحميل السكريبت أولاً ثم تشغيله بـ bash لتفادي الـ Syntax Error
+RUN curl -Ls https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh -o install.sh && \
+    bash install.sh && \
+    rm install.sh
 
 # نسخ سكريبت التشغيل الذكي وملف الـ config تاع الـ vmess
 COPY entrypoint.sh /entrypoint.sh
